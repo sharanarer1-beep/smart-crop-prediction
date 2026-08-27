@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Smart Crop Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="login-card">
+        <div class="brand-mark">🌾</div>
+        <h1>Welcome back</h1>
+        <p>Sign in to use Smart Crop Prediction.</p>
+        <form method="post" class="login-form">
+            <div class="input-box">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+            </div>
+            <div class="input-box">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            {% if error %}<p class="login-error">{{ error }}</p>{% endif %}
+            <button type="submit">Log in</button>
+        </form>
+        <p class="demo-login">Demo login: <strong>{{ username }}</strong> / <strong>admin123</strong></p>
+    </main>
+</body>
+</html>

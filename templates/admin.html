@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Crop Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="admin-card">
+        <div class="user-bar">Signed in as <strong>{{ session.username }}</strong> · <a href="{{ url_for('logout') }}">Log out</a></div>
+        <div class="admin-heading">
+            <div>
+                <p class="eyebrow">Administration</p>
+                <h1>Member activity</h1>
+            </div>
+            <a class="secondary-button" href="{{ url_for('home') }}">Crop predictor</a>
+        </div>
+
+        <section class="member-summary">
+            <span class="summary-number">{{ total_members }}</span>
+            <span class="summary-label">member{{ '' if total_members == 1 else 's' }} logged in</span>
+        </section>
+
+        {% if members %}
+        <div class="member-table-wrap">
+            <table class="member-table">
+                <thead>
+                    <tr><th>Username</th><th>Login count</th><th>Last login</th></tr>
+                </thead>
+                <tbody>
+                    {% for member in members %}
+                    <tr><td><strong>{{ member.username }}</strong></td><td>{{ member.login_count }}</td><td>{{ member.last_login }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-state">No members have logged in yet.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

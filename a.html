@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Crop Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌾 Smart Crop Prediction</h1>
+
+        <p>
+            Enter soil and environmental details
+            to predict the best crop.
+        </p>
+
+        <form id="predictionForm">
+
+            <div class="grid">
+
+                <div class="input-box">
+                    <label>Nitrogen (N)</label>
+                    <input type="number"
+                           id="N"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <label>Phosphorus (P)</label>
+                    <input type="number"
+                           id="P"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <label>Potassium (K)</label>
+                    <input type="number"
+                           id="K"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <label>Temperature (°C)</label>
+                    <input type="number"
+                           step="any"
+                           id="temperature"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <label>Humidity (%)</label>
+                    <input type="number"
+                           step="any"
+                           id="humidity"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <label>pH Value</label>
+                    <input type="number"
+                           step="any"
+                           id="ph"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <label>Rainfall (mm)</label>
+                    <input type="number"
+                           step="any"
+                           id="rainfall"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Predict Crop 🌱
+            </button>
+
+        </form>
+
+
+        <div id="result"
+             class="result hidden">
+
+            <h2>Prediction Result</h2>
+
+            <p id="crop"></p>
+
+            <p id="confidence"></p>
+
+        </div>
+
+    </div>
+
+
+<script>
+
+document
+.getElementById("predictionForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const data = {
+
+        N: document.getElementById("N").value,
+
+        P: document.getElementById("P").value,
+
+        K: document.getElementById("K").value,
+
+        temperature:
+        document.getElementById("temperature").value,
+
+        humidity:
+        document.getElementById("humidity").value,
+
+        ph:
+        document.getElementById("ph").value,
+
+        rainfall:
+        document.getElementById("rainfall").value
+    };
+
+
+    try {
+
+        const response = await fetch("/predict", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+
+        const result = await response.json();
+
+
+        const resultBox =
+        document.getElementById("result");
+
+
+        resultBox.classList.remove("hidden");
+
+
+        if (result.success) {
+
+            document
+            .getElementById("crop")
+            .innerHTML =
+            "Recommended Crop: <b>" +
+            result.crop.toUpperCase() +
+            "</b> 🌾";
+
+
+            document
+            .getElementById("confidence")
+            .innerHTML =
+            "Model Confidence: <b>" +
+            result.confidence +
+            "%</b>";
+
+        }
+
+        else {
+
+            document
+            .getElementById("crop")
+            .innerHTML =
+            "Error: " + result.error;
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.log(error);
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
